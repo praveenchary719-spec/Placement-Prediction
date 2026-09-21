@@ -18,7 +18,7 @@ import pandas as pd
 
 
 
-
+1
 # ------------------------------------------------------------
 # 1. READ DATASET
 # ------------------------------------------------------------
@@ -77,8 +77,8 @@ df_original = df.copy()
 # Delete rows containing any missing value.
 #dropna() deletes any row that has at least one missing value.
 # dropna() removes values lin Nan or None  from data.
-df_deletion = df_original.dropna().copy()
 
+df_deletion = df_original.dropna().copy()
 
 print("\n" + "=" * 70)
 print("1. DELETION")
@@ -232,60 +232,28 @@ print("=" * 70)
 
 
 if len(numeric_columns) >= 2:
-
-
    for target_column in numeric_columns:
-
-
        # Check if target  column "PlacementStatus"contains missing values
-
-
        if not df_model[target_column].isnull().any():
            continue
-
-
-
-
        # Select another numerical column as predictor
-
-
        predictor_column = None
-
-
        for column in numeric_columns:
-
-
            if column != target_column:
-
-
                # Make sure predictor has enough values
-
-
                if (
                    df_model[column].notnull().sum()
                    >= 2
                ):
-
-
                    predictor_column = column
                    break
-
-
-
-
        # If predictor is not available
-
-
        if predictor_column is None:
            continue
-
-
-
 
        # ----------------------------------------------------
        # Training data
        # ----------------------------------------------------
-
 
        training_data = df_model[
            df_model[target_column].notnull()
@@ -322,41 +290,20 @@ if len(numeric_columns) >= 2:
 # linear Regression formula:
        x_mean = x.mean()
        y_mean = y.mean()
-
-
-
-
        numerator = (
            (x - x_mean) *
            (y - y_mean)
        ).sum()
 
-
-
-
        denominator = (
            (x - x_mean) ** 2
        ).sum()
-
-
-
-
        if denominator == 0:
            continue
-
-
-
-
        slope = numerator / denominator
-
-
        intercept = y_mean - (
            slope * x_mean
        )
-
-
-
-
        # ----------------------------------------------------
        # Find rows where target is missing
        # ----------------------------------------------------
